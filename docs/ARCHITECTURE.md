@@ -16,7 +16,7 @@
    fixture proving the full loop).
 2. Deterministic layout and simple renderer — HALF DONE (cell
    layout verified; headless projection verified; one thin
-   host-owned HTML proof; no in-MNCS renderer).
+   external HTML reference proof; no in-MNCS renderer).
 3. Input/focus and accessibility tree — DONE (focus ownership,
    semantic events, structural a11y validation; platform mapping
    stays renderer-owned).

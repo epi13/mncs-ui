@@ -6,7 +6,35 @@
 Declarative, machine-native user-interface infrastructure for MNCS: expressive application code with inspectable UI graphs, state dependencies, effects, and accessibility semantics.
 
 ```bash
-python3 scripts/run_tests.py
+../mncs-language/target/release/mncs test tests/native/app_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/app.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/event_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/event.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/focus_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/focus.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/layout_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/layout.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/node_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/node.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/reconcile_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/reconcile.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/render_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/render.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/text_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/text.json --format json
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -43,7 +71,7 @@ semantic node arena, intents-as-data events, focus ownership,
 cell layout, renderer-neutral projection, reconciliation, and a
 status-board fixture proving the full loop — 39 native tests
 plus a 44-check independent oracle, all passing, with a thin
-host-owned HTML proof. Details in `docs/VERIFICATION.md`;
+external HTML reference proof. Details in `docs/VERIFICATION.md`;
 ownership boundary in `docs/UI_MODEL.md`.
 
 ## Repository layout
@@ -51,8 +79,6 @@ ownership boundary in `docs/UI_MODEL.md`.
 - `src/ui/` — native library (`text`, `node`, `build`, `focus`,
   `event`, `layout`, `render`, `reconcile`, `style`, `a11y`, `app`)
 - `tests/native/` — eight `mncs-test` contract suites
-- `tools/oracle_ui.py` — independent oracle + HTML proof emitter
-- `scripts/run_tests.py` — canonical verification entrypoint
 - `docs/UI_MODEL.md` — what UI owns (and does not)
 - `docs/VERIFICATION.md` — what the foundation proves
 - `docs/ARCHITECTURE.md`
@@ -62,4 +88,4 @@ ownership boundary in `docs/UI_MODEL.md`.
 
 ## Verification
 
-`python3 scripts/run_tests.py`
+Run each command in the project entry above from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-ui/` run separately.

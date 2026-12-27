@@ -5,8 +5,8 @@ Canonical fixture: status board with checks 10/11/12
 (screen, heading, list, 3 items, footer row, rerun button,
 filter input), 40-cell layout.
 39 native `mncs test` declarations across 8 suites, all PASS,
-plus a 44-check independent oracle (`tools/oracle_ui.py`), all
-PASS, plus the host-owned HTML proof (`target/board.html`).
+plus a 44-check independent oracle (`mncs-reference-studies/experimental/native-oracles/mncs-ui/tools/oracle_ui.py`), all
+PASS, plus the external HTML reference proof (`target/board.html` in the reference checkout).
 
 ## Text (6 tests)
 
@@ -80,6 +80,4 @@ PASS, plus the host-owned HTML proof (`target/board.html`).
 
 ## Reproduction
 
-`python3 scripts/run_tests.py` (native suites + oracle + evidence
-JSON under `target/`). Full run takes minutes (toolchain
-invocations dominate; UI arithmetic is negligible).
+Run each command in the project entry in the README from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-ui/` run separately.

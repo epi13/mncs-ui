@@ -1,7 +1,7 @@
 {
   "schema_version": "mncs-family.repository-manifest/v0alpha1",
   "repository": "mncs-ui",
-  "revision": 2,
+  "revision": 3,
   "manifest_location": "in-repository",
   "authority": {"note": "UI owns declarative machine-native interface infrastructure as an application-level pressure project for mncs-language; the UI graph and semantics stay inspectable by tooling."},
   "contracts": {
@@ -9,7 +9,16 @@
       {"contract": "ui-framework", "version": "0.1", "kind": "mncs-library", "stability": "experimental", "fingerprint_sources": ["src/ui/"]}
     ],
     "consumes": [],
-    "tests": [{"test": "ui-tests", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["python3", "scripts/run_tests.py"]}}]
+    "tests": [
+      {"test": "ui-app", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/app_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/app.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-event", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/event_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/event.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-focus", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/focus_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/focus.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-layout", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/layout_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/layout.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-node", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/node_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/node.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-reconcile", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/reconcile_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/reconcile.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-render", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/render_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/render.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "ui-text", "covers": ["ui-framework"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/text_tests.mncs", "--library", "src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/text.json", "--format", "json"], "timeout_seconds": 300}}
+    ]
   }
 ,
   "projection_inventory": ".mncs/projections.json",
