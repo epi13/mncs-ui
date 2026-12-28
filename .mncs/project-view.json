@@ -12,18 +12,18 @@
   ],
   "dependencies": [],
   "entry": [
-    "../mncs-language/target/release/mncs test tests/native/app_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/app.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/event_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/event.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/focus_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/focus.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/layout_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/layout.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/node_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/node.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/reconcile_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/reconcile.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/render_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/render.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/text_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/text.json --format json"
+    "bin/mncs-ui app --result target/app.json --format json",
+    "bin/mncs-ui event --result target/event.json --format json",
+    "bin/mncs-ui focus --result target/focus.json --format json",
+    "bin/mncs-ui layout --result target/layout.json --format json",
+    "bin/mncs-ui node --result target/node.json --format json",
+    "bin/mncs-ui reconcile --result target/reconcile.json --format json",
+    "bin/mncs-ui render --result target/render.json --format json",
+    "bin/mncs-ui text --result target/text.json --format json"
   ],
   "purpose": "Declarative, machine-native user-interface infrastructure for MNCS: expressive application code with inspectable UI graphs, state dependencies, effects, and accessibility semantics.",
   "repository": "mncs-ui",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:8dcfd1a1cfd4b64946d0fc65ae021c353e24355fc8c88f293c3d5a8508f38faf",
+  "source_identity": "sha256:d141bd28aa17bf19fed9ed3ab15c0b31817b8152b16e05c2a9f080ea8c39e2ca",
   "structure": {}
 }

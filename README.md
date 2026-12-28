@@ -6,35 +6,35 @@
 Declarative, machine-native user-interface infrastructure for MNCS: expressive application code with inspectable UI graphs, state dependencies, effects, and accessibility semantics.
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/app_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/app.json --format json
+bin/mncs-ui app --result target/app.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/event_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/event.json --format json
+bin/mncs-ui event --result target/event.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/focus_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/focus.json --format json
+bin/mncs-ui focus --result target/focus.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/layout_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/layout.json --format json
+bin/mncs-ui layout --result target/layout.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/node_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/node.json --format json
+bin/mncs-ui node --result target/node.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/reconcile_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/reconcile.json --format json
+bin/mncs-ui reconcile --result target/reconcile.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/render_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/render.json --format json
+bin/mncs-ui render --result target/render.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/text_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/text.json --format json
+bin/mncs-ui text --result target/text.json --format json
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -89,3 +89,9 @@ ownership boundary in `docs/UI_MODEL.md`.
 ## Verification
 
 Run each command in the project entry above from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-ui/` run separately.
+
+## Native launcher
+
+Install `mncs-gen10` on PATH. Place `mncs-test` and `mncs-stdlib` beside the checkout or linked worktree. [CI](.github/workflows/ci.yml) pins the versions.
+
+Run `bin/mncs-ui app --format text` on Linux or `mncs-gen10.exe run-launcher bin/mncs-ui app --format text` on Windows. The project entry commands save JSON reports under `target/`.

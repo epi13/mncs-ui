@@ -2,14 +2,14 @@
   "schema_version": "mncs.project-intent/1",
   "purpose": "Declarative, machine-native user-interface infrastructure for MNCS: expressive application code with inspectable UI graphs, state dependencies, effects, and accessibility semantics.",
   "entry": [
-    "../mncs-language/target/release/mncs test tests/native/app_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/app.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/event_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/event.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/focus_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/focus.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/layout_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/layout.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/node_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/node.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/reconcile_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/reconcile.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/render_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/render.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/text_tests.mncs --library src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/text.json --format json"
+    "bin/mncs-ui app --result target/app.json --format json",
+    "bin/mncs-ui event --result target/event.json --format json",
+    "bin/mncs-ui focus --result target/focus.json --format json",
+    "bin/mncs-ui layout --result target/layout.json --format json",
+    "bin/mncs-ui node --result target/node.json --format json",
+    "bin/mncs-ui reconcile --result target/reconcile.json --format json",
+    "bin/mncs-ui render --result target/render.json --format json",
+    "bin/mncs-ui text --result target/text.json --format json"
   ],
   "milestones": [
     {
