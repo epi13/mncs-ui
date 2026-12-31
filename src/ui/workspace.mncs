@@ -38,5 +38,15 @@ fn workspace_test() -> (result:u64) {
     if metric(5,780,390,11)+metric(6,780,390,0)>metric(8,780,390,0) {return 0;}
     if metric(3,792,544,0)*9+20>metric(2,792,544,0) {return 0;}
     if tone(4,0)==tone(5,0) || tone(4,1)==tone(4,0) {return 0;}
-    return 5;
+    if lower(139,30,1)!=0 || lower(140,30,1)!=64 || lower(500,30,1)!=150 {return 0;}
+    if lower(500,90,1)!=424 || lower(800,45,0)!=0 || lower(800,0,1)!=0 {return 0;}
+    return 7;
+}
+
+// Allocate the lower console only when a complete document line and
+// the console actions fit. Keep both usable across a live resize.
+fn lower(room:u64,percent:u64,enabled:u64) -> (result:u64) {
+    if enabled!=1 || room<140 || room>2160 || percent==0 || percent>90 {return 0;}
+    let share:u64=room*percent/100;
+    return select(share<64,64,select(share>room-76,room-76,share));
 }
