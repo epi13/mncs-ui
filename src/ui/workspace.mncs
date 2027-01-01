@@ -1,0 +1,52 @@
+mncs 0.19;
+module mncs.ui.workspace.v1;
+
+// Logical desktop extents. The viewport, hit boxes and text grid share
+// a coordinate system. The footer never overlaps the last rail action.
+fn metric(field:u64,w:u64,h:u64,index:u64) -> (result:u64) {
+    if w<780 || h<390 || w>4096 || h>2160 { return 0; }
+    let left:u64=select(w>=1024,188,158);
+    let pitch:u64=select(h>=610,42,select(h>=496,34,26));
+    let gap:u64=select(h>=496,12,6);
+    let width:u64=w-left-14;
+    if field==1 {return left;}
+    if field==2 {return width;}
+    if field==3 {return (width-20)/9;}
+    if field==4 {return (h-130)/18;}
+    if field==5 && index<12 {return 10+index*pitch+select(index>=4,gap,0)+select(index>=6,gap,0)+select(index>=9,gap,0);}
+    if field==6 {return pitch-3;}
+    if field==7 {return left-24;}
+    if field==8 {return h-36;}
+    return 0;
+}
+
+// 0 background, 1 heading, 2 content, 3 subdued, 4 action, 5 selected,
+// 6 caution, 7 positive, 8 section label. Selected labels also carry '>'.
+fn tone(role:u64,ink:u64) -> (result:u64) {
+    if role==1 {return select(ink==1,14809851,1520948);}
+    if role==2 {return select(ink==1,14608113,1055011);}
+    if role==3 {return select(ink==1,11716048,1520948);}
+    if role==4 {return select(ink==1,14740469,2041150);}
+    if role==5 {return select(ink==1,530458,6546121);}
+    if role==6 {return select(ink==1,16766088,3944230);}
+    if role==7 {return select(ink==1,7795154,1061936);}
+    if role==8 {return select(ink==1,8057046,1055011);}
+    return select(ink==1,14740469,1055011);
+}
+fn workspace_test() -> (result:u64) {
+    if metric(1,779,390,0)!=0 || metric(5,780,390,12)!=0 {return 0;}
+    if metric(5,780,390,11)+metric(6,780,390,0)>metric(8,780,390,0) {return 0;}
+    if metric(3,792,544,0)*9+20>metric(2,792,544,0) {return 0;}
+    if tone(4,0)==tone(5,0) || tone(4,1)==tone(4,0) {return 0;}
+    if lower(139,30,1)!=0 || lower(140,30,1)!=64 || lower(500,30,1)!=150 {return 0;}
+    if lower(500,90,1)!=424 || lower(800,45,0)!=0 || lower(800,0,1)!=0 {return 0;}
+    return 7;
+}
+
+// Allocate the lower console only when a complete document line and
+// the console actions fit. Keep both usable across a live resize.
+fn lower(room:u64,percent:u64,enabled:u64) -> (result:u64) {
+    if enabled!=1 || room<140 || room>2160 || percent==0 || percent>90 {return 0;}
+    let share:u64=room*percent/100;
+    return select(share<64,64,select(share>room-76,room-76,share));
+}
